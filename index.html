@@ -451,6 +451,10 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e48
   .hero-art .floor{bottom:3%}
   /* スマホ：ハンバーガーメニュー */
   .nav{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 6px 0 16px}
+  /* スマホ：上のヘッダーは出さず、このメニュー帯をヘッダーとして画面上部に固定 */
+  header{display:none}
+  body{padding-top:55px}
+  .nav{position:fixed;top:0;left:0;right:0;border-top:0;border-bottom-width:3px;height:55px}
   .nav .nav-title{display:block;min-width:0;padding:6px 0;border:0;background:none;font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:18px;letter-spacing:.14em;color:var(--gold-l)}
   .nav .nav-title::after{content:none}
   .nav .nav-title:hover{background:none;color:#fff}
