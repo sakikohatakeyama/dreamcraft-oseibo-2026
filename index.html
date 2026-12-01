@@ -67,7 +67,7 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 /* 右端の赤い帯（縦書き） */
 .hero-band{position:absolute;right:64px;top:0;width:60px;background:linear-gradient(180deg,#8e0c13,#b3121b);z-index:3;display:flex;justify-content:center;padding:24px 0 44px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 22px),0 100%)}
 .hero-band span{writing-mode:vertical-rl;font-family:"Noto Serif JP",serif;font-weight:600;font-size:16px;letter-spacing:.18em;line-height:1.7;color:#fff}
-.hero-copy{position:absolute;left:110px;top:118px;width:640px;z-index:3}
+.hero-copy{position:absolute;left:110px;top:62px;width:640px;z-index:3}
 .hero-copy .eyebrow{color:var(--gold);font-size:17px;letter-spacing:.32em}
 .hero-lead{margin:0 0 4px;font-family:"Noto Serif JP",serif;font-weight:600;font-size:31px;letter-spacing:.08em;line-height:1.5;background:linear-gradient(180deg,#f6e3a9,#d4ae5a 60%,#a9832f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1{font-size:112px;font-weight:900;letter-spacing:.06em;line-height:1.25;color:#fff;text-shadow:0 6px 30px #0009}
@@ -77,9 +77,7 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .hero-badges span.fill{background:var(--red);border-color:var(--red);color:#fff}
 .hero-copy .btn{margin-top:22px;min-width:260px;font-size:17px}
 /* FV：店内全品ポイント7倍エントリー（data-endを過ぎると自動で非表示） */
-.hero-entry{display:inline-block;margin-top:24px;padding:8px 28px 10px;background:linear-gradient(180deg,#d01f29,#b3121b 55%,#8e0c13);border:1px solid var(--gold);border-radius:6px;color:#fff;font-size:22px;font-weight:700;letter-spacing:.06em;line-height:1.3;white-space:nowrap;box-shadow:0 10px 30px #0008}
-.hero-entry b{margin-left:.2em;color:#ffe66b}
-.hero-entry em{font-style:normal;font-family:Jost,Futura,"Century Gothic",sans-serif;font-size:46px;line-height:1;margin:0 .04em;vertical-align:-.12em}
+.hero-entry{display:block;width:500px;max-width:none;height:auto;margin:14px 0 0 -4px}
 /* 右側：限定醸造の缶とグラス＋干支缶 */
 .hero-art{position:absolute;left:690px;top:0;width:660px;height:620px;z-index:2;pointer-events:none}
 .hero-art .halo{position:absolute;left:90px;top:70px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#f1d48a66 0,#c9a24a33 40%,transparent 70%)}
@@ -440,8 +438,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e48
   .hero-badges{flex-wrap:wrap;gap:6px;margin-top:16px}
   .hero-badges span{font-size:16px;padding:5px 18px}
   .hero-copy .btn{display:none}
-  .hero-entry{display:block;margin:18px auto 0;max-width:400px;padding:6px 10px 8px;font-size:clamp(16px,4.8vw,20px);text-align:center}
-  .hero-entry em{font-size:clamp(34px,10vw,42px)}
+  .hero-entry{width:100%;max-width:420px;margin:16px auto 0}
   .hero-art{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:620/560;margin:6px auto 0;max-width:420px}
   .hero-art .halo{left:18%;top:8%;width:64%;height:auto;aspect-ratio:1}
   .hero-art .ring{left:21%;top:11%;width:58%;height:auto;aspect-ratio:1}
@@ -704,7 +701,7 @@ h2 .po{margin-left:-.5em}
       <h1>お歳暮特集</h1>
       <p class="hero-sub">サントリー・アサヒ・キリン・サッポロのビールギフトに、<br class="pc-br">限定醸造や干支デザイン缶、ハムギフトまで。冬のご挨拶をそろえました。</p>
       <div class="hero-badges"><span class="fill">のし無料</span><span>お年賀にも</span></div>
-      <p class="hero-entry" data-end="2027-01-01T09:59:59+09:00">12月中は<span>エントリーで</span><b>ポイント<em>7</em>倍！</b></p>
+      <img class="hero-entry" src="img/fv-point7.png" width="1039" height="318" alt="只今！ 全品エントリーでポイント7倍 12.1 10:00〜1.1 09:59" data-end="2027-01-01T09:59:59+09:00">
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="halo"></div><div class="ring"></div><div class="floor"></div>
