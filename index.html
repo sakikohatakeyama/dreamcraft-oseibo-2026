@@ -440,7 +440,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e48
   .hero-badges{flex-wrap:wrap;gap:6px;margin-top:16px}
   .hero-badges span{font-size:16px;padding:5px 18px}
   .hero-copy .btn{display:none}
-  .hero-entry{width:100%;max-width:420px;margin:16px auto 0}
+  .hero-entry{width:100%;max-width:420px;margin:12px auto 0}
   .hero-art{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:620/560;margin:6px auto 0;max-width:420px}
   .hero-art .halo{left:18%;top:8%;width:64%;height:auto;aspect-ratio:1}
   .hero-art .ring{left:21%;top:11%;width:58%;height:auto;aspect-ratio:1}
@@ -603,12 +603,13 @@ h2 .pt{margin-right:-.5em}
 h2 .po{margin-left:-.5em}
 /* ---------- スマホ：文字を全体的に一回り大きく／商品一覧は縦長カードの2列 ---------- */
 @media(max-width:760px){
-  .hero-band{width:46px;padding:12px 0 24px}
-  .hero-band span{font-size:12px;letter-spacing:.14em;line-height:1.6}
+  .hero-band{display:none}
+  .hero-stage{padding-top:22px}
   .hero-copy{padding-right:0;text-align:center}
   .hero-lead{font-size:min(5vw,20px);margin-top:0;letter-spacing:.04em;white-space:nowrap}
-  .hero h1{font-size:min(19vw,76px);letter-spacing:0;margin:30px -8px 0}
+  .hero h1{font-size:min(19vw,76px);letter-spacing:0;margin:6px -8px 0}
   .hero-badges{justify-content:center}
+  .hero-art{margin-top:-6%}
   .hero-sub{font-size:14.5px;line-height:1.85}
   .hero-badges span{font-size:18px;padding:6px 22px;letter-spacing:.08em}
   .nav a{font-size:13px}
