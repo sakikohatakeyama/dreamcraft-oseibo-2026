@@ -77,7 +77,9 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .hero-badges span.fill{background:var(--red);border-color:var(--red);color:#fff}
 .hero-copy .btn{margin-top:22px;min-width:260px;font-size:17px}
 /* FV：店内全品ポイント7倍エントリー（data-endを過ぎると自動で非表示） */
-.hero-entry{display:block;width:500px;max-width:none;height:auto;margin:14px 0 0 -4px}
+.hero-entry{display:block;width:500px;margin:14px 0 0 -4px;transition:opacity .2s}
+.hero-entry:hover{opacity:.85}
+.hero-entry img{display:block;width:100%;max-width:none;height:auto}
 /* 右側：限定醸造の缶とグラス＋干支缶 */
 .hero-art{position:absolute;left:690px;top:0;width:660px;height:620px;z-index:2;pointer-events:none}
 .hero-art .halo{position:absolute;left:90px;top:70px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#f1d48a66 0,#c9a24a33 40%,transparent 70%)}
@@ -701,7 +703,7 @@ h2 .po{margin-left:-.5em}
       <h1>お歳暮特集</h1>
       <p class="hero-sub">サントリー・アサヒ・キリン・サッポロのビールギフトに、<br class="pc-br">限定醸造や干支デザイン缶、ハムギフトまで。冬のご挨拶をそろえました。</p>
       <div class="hero-badges"><span class="fill">のし無料</span><span>お年賀にも</span></div>
-      <img class="hero-entry" src="img/fv-point7.png" width="1039" height="318" alt="只今！ 全品エントリーでポイント7倍 12.1 10:00〜1.1 09:59" data-end="2027-01-01T09:59:59+09:00">
+      <a class="hero-entry" href="https://event.rakuten.co.jp/incentive/ichiba/henbai/monthly/202612017x" target="_blank" rel="noopener" data-end="2027-01-01T09:59:59+09:00"><img src="img/fv-point7.png" width="975" height="298" alt="只今！ 全品エントリーでポイント7倍 12.1 10:00〜1.1 09:59"></a>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="halo"></div><div class="ring"></div><div class="floor"></div>
