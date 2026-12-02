@@ -101,30 +101,15 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .ss-date{display:inline-flex;align-items:baseline;gap:6px;margin-top:14px;padding:6px 22px;border:1px solid var(--gold);border-radius:999px;font-size:15px;font-weight:700;color:var(--gold-l)}
 .ss-date b{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:22px;color:#fff}
 .ss-state{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#ffe66b;letter-spacing:.08em}
-.ss-pts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 0;padding:0}
+.ss-pts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:30px auto 0;padding:0}
 .ss-pts a{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:18px 10px 16px;background:#fff;border-radius:6px;color:var(--ink);text-decoration:none;text-align:center;transition:transform .2s}
 .ss-pts a:hover{transform:translateY(-2px)}
 .ss-pts .pt{display:flex;align-items:baseline;gap:2px;color:var(--red);font-weight:900;font-size:16px;line-height:1}
 .ss-pts .pt small{font-size:13px;margin-right:2px}
 .ss-pts .pt em{font-style:normal;font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:52px;line-height:.9}
-.ss-pts .pt.price{font-size:24px;letter-spacing:.06em;padding:12px 0 6px}
 .ss-pts b{margin-top:6px;font-size:16px;line-height:1.5}
 .ss-pts small.d{font-size:13px;color:var(--sub);line-height:1.5}
 .ss-pts small.d strong{color:var(--red)}
-.ss-sub{margin:44px 0 18px;text-align:center;font-size:22px;letter-spacing:.08em;color:var(--gold-l)}
-.ss-items{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.ss-item{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;color:var(--ink)}
-.ss-item .ph{display:block;position:relative}
-.ss-item .ph img{display:block;width:100%;height:auto}
-.ss-item .ptb{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-weight:900;font-size:14px;line-height:1;padding:7px 10px;border-radius:4px}
-.ss-item .ptb em{font-style:normal;font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:22px}
-.ss-item .bd{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}
-.ss-item h4{margin:0;font-size:15px;line-height:1.5}
-.ss-item .spec{font-size:12.5px;color:var(--sub);margin:2px 0 0;line-height:1.5}
-.ss-item .price{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:26px;margin:8px 0 12px;line-height:1.2;white-space:nowrap}
-.ss-item .price small{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:12px;font-weight:500;margin-left:2px}
-.ss-item .nt{font-size:12px;color:var(--red);font-weight:700;margin:-8px 0 12px;line-height:1.5}
-.ss-item .btn{margin-top:auto;min-height:42px;font-size:14px}
 .ss-note{margin-top:18px;font-size:12.5px;color:#cfc6b4;text-align:center;line-height:1.8}
 .tag.ss{border-color:var(--red);color:#fff;background:var(--red);font-weight:700}
 @media(max-width:760px){
@@ -133,17 +118,12 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
   .ss-date{font-size:13px;padding:5px 16px}
   .ss-date b{font-size:18px}
   .ss-pts{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .ss-pts li:last-child{grid-column:1/-1}
   .ss-pts a{padding:14px 6px 12px}
   .ss-pts .pt em{font-size:44px}
-  .ss-pts .pt.price{font-size:20px}
-  .ss-pts b{font-size:14.5px}
+    .ss-pts b{font-size:14.5px}
   .ss-pts small.d{font-size:12px}
-  .ss-sub{margin:34px 0 14px;font-size:18px}
-  .ss-items{grid-template-columns:1fr 1fr;gap:8px}
-  .ss-item .bd{padding:10px 10px 12px}
-  .ss-item h4{font-size:14px}
-  .ss-item .price{font-size:22px}
-}
+          }
 /* ---------- nav ---------- */
 .nav{display:flex;justify-content:flex-start;align-items:stretch;gap:0;padding:0 28px;background:var(--black2);border-top:1px solid #c9a24a40;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:10}
 .nav-toggle{display:none}
@@ -801,16 +781,8 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
       <li><a href="#original"><span class="pt"><small>ポイント</small><em>10</em>倍</span><b>Fセット・Sセット</b><small class="d">ノンアル12種／サッポロ＋おつまみ</small></a></li>
       <li><a href="#original"><span class="pt"><small>ポイント</small><em>5</em>倍</span><b>オリジナルギフト</b><small class="d">F・Sセット以外のビール・日本酒・ウイスキー</small></a></li>
       <li><a href="#ham"><span class="pt"><small>ポイント</small><em>3</em>倍</span><b>ハムギフト</b><small class="d">丸大食品は<strong>ポイント5倍</strong></small></a></li>
-      <li><a href="#gifts"><span class="pt price">価格改定</span><b>サントリー・サッポロ</b><small class="d">ビールギフトがお求めやすく</small></a></li>
     </ul>
-    <h3 class="ss-sub">ケースビールもスーパーSALEで</h3>
-    <div class="ss-items">
-      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901777185272-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kinmugi.jpg" width="600" height="600" alt="サントリー 金麦 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>3</em>倍</span></a><div class="bd"><h4>サントリー 金麦</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price" data-kin>7,898<small>円（税込）</small></p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901777185272-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
-      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901777230071-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kinmugi-off.jpg" width="600" height="600" alt="サントリー 金麦 糖質75%オフ 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>3</em>倍</span></a><div class="bd"><h4>サントリー 金麦 糖質75%オフ</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price" data-kin>7,898<small>円（税込）</small></p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901777230071-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
-      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901777359192-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kinmugi-hojun.jpg" width="600" height="600" alt="サントリー 金麦 豊潤 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>3</em>倍</span></a><div class="bd"><h4>サントリー 金麦 豊潤</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price" data-kin>7,898<small>円（税込）</small></p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901777359192-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
-      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901880905958-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kurolabel.jpg" width="600" height="600" alt="サッポロ 黒ラベル 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>5</em>倍</span></a><div class="bd"><h4>サッポロ 黒ラベル</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price">9,000<small>円（税込）</small></p><p class="nt">サッポロのメーカークーポンは9,000円から利用可能</p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901880905958-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
-    </div>
-    <p class="ss-note">※ポイント倍率・価格はスーパーSALE期間中のものです。詳しくは各商品ページでご確認ください。</p>
+    <p class="ss-note">※ポイント倍率はスーパーSALE期間中のものです。詳しくは各商品ページでご確認ください。</p>
   </div>
 </section>
 
@@ -1237,8 +1209,6 @@ document.querySelector('#orig-grid').innerHTML=originals.map(o=>`<article class=
   sec.querySelector('.ss-state').textContent=SS_ON?'ただいま開催中':'12月4日（金）20:00スタート';
   document.querySelectorAll('[data-sspt]').forEach(e=>{e.textContent=SS_LBL+' P'+e.dataset.sspt+'倍';e.hidden=false});
   document.querySelectorAll('[data-ssp]').forEach(e=>{e.firstChild.textContent=yen(+e.dataset.ssp)});
-  /* 金麦2ケースは12/4 0:00から 7,898円（それまでは 7,998円） */
-  if(NOW<Date.parse('2026-12-04T00:00:00+09:00'))document.querySelectorAll('[data-kin]').forEach(e=>{e.firstChild.textContent='7,998'});
   const nl=document.getElementById('nav-links');nl.insertAdjacentHTML('afterbegin','<a href="#ss">スーパーSALE</a>');nl.parentNode.classList.add('has-ss');
 })();
 /* オリジナルギフト：種類で絞り込み */
