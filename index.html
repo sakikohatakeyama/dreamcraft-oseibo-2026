@@ -96,8 +96,10 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .ss-inner{max-width:var(--cw);margin:auto}
 .ss-head{text-align:center}
 .ss-en{font-family:Jost,Futura,"Century Gothic",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--gold)}
-.ss-head h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic",Meiryo,sans-serif;font-weight:800;margin-top:8px;font-size:clamp(28px,3.2vw,42px);font-weight:900;letter-spacing:.06em;line-height:1.4}
-.ss-head h2 span{color:#ffe66b}
+.ss-head h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic",Meiryo,sans-serif;font-weight:800;margin-top:8px;font-size:clamp(22px,3vw,36px);font-weight:900;letter-spacing:.04em;line-height:1.3;display:table;margin-left:auto;margin-right:auto}
+/* 2段：下の「ポイントアップ」は上の行と同じ幅になるよう大きさをJSで合わせる */
+.ss-head h2 span{display:block;white-space:nowrap}
+.ss-head h2 .l2{color:#ffe66b;line-height:1.15;letter-spacing:.04em}
 .ss-date{display:inline-flex;align-items:baseline;gap:6px;margin-top:14px;padding:6px 22px;border:1px solid var(--gold);border-radius:999px;font-size:15px;font-weight:700;color:var(--gold-l)}
 .ss-date b{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:22px;color:#fff}
 .ss-state{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#ffe66b;letter-spacing:.08em}
@@ -795,7 +797,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
 <!-- ===== 楽天スーパーSALE（2026/12/4 20:00〜12/11 1:59。終了後は自動で非表示） ===== -->
 <section class="ss" id="ss">
   <div class="ss-inner">
-    <div class="ss-head"><p class="ss-en">RAKUTEN SUPER SALE</p><h2>楽天スーパーSALE<br class="sp-br">期間中は<span>ポイントアップ</span></h2><p class="ss-date"><b>12.4</b>（金）20:00 〜 <b>12.11</b>（金）1:59</p><span class="ss-state"></span></div>
+    <div class="ss-head"><p class="ss-en">RAKUTEN SUPER SALE</p><h2><span class="l1">楽天スーパーSALE期間中は</span><span class="l2">ポイントアップ</span></h2><p class="ss-date"><b>12.4</b>（金）20:00 〜 <b>12.11</b>（金）1:59</p><span class="ss-state"></span></div>
     <div class="ss-picks" id="ss-picks"></div>
     <div class="ss-more"><p><span>オリジナルギフト</span><b>ポイント5倍</b></p><a href="#ham"><span>ハムギフト</span><b>ポイント3倍</b><small>丸大食品は<b>ポイント5倍</b></small><i class="go">見る</i></a></div>
     <p class="ss-note">※ポイント倍率はスーパーSALE期間中のものです。詳しくは各商品ページでご確認ください。</p>
@@ -1222,6 +1224,9 @@ document.querySelector('#orig-grid').innerHTML=originals.map(o=>`<article class=
 /* スーパーSALE：コーナー・PICK UP・メニューの表示切り替え */
 (()=>{const sec=document.getElementById('ss');
   if(!SS_LIVE){sec.remove();document.querySelectorAll('[data-sspt]').forEach(e=>e.remove());return}
+  /* 見出し2段目の大きさを1段目の幅に合わせる */
+  const fitH=()=>{const h=sec.querySelector('.ss-head h2'),a=h.querySelector('.l1'),b=h.querySelector('.l2');b.style.fontSize='';const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};const fs=parseFloat(getComputedStyle(b).fontSize);b.style.fontSize=(fs*w(a)/w(b)).toFixed(2)+'px'};
+  fitH();addEventListener('resize',fitH);if(document.fonts)document.fonts.ready.then(fitH);
   sec.querySelector('.ss-state').textContent=SS_ON?'ただいま開催中':'12月4日（金）20:00スタート';
   /* 目玉：F・Sセット（ポイント10倍） */
   document.getElementById('ss-picks').innerHTML=['Fセット','Sセット'].map(id=>originals.find(o=>o.id===id)).map(o=>`<article class="ss-pick"><a class="ph" href="${ITEM+o.url}/" target="_blank" rel="noopener"><img src="img/${o.img}" width="600" height="600" alt="${o.name} ${o.id}" loading="lazy"><span class="ptb">ポイント<em>${ssPtOrig(o)}</em>倍</span></a><div class="bd"><span class="lbl">スーパーSALE 目玉</span><h3>${o.name}</h3><p class="spec">${o.id} ｜ ${o.spec}</p><p class="inside">${o.inside}</p><p class="price">${yen(o.price)}<small>円（税込）</small></p><p class="ship">${o.ship||'本州送料無料'}</p><div class="btn-row"><a class="btn red buy" href="${ITEM+o.url}/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="${FAV(o.rid)}" target="_blank" rel="noopener" aria-label="${o.name}をお気に入りに登録" title="お気に入りに登録"></a></div></div></article>`).join('');
