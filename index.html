@@ -90,6 +90,60 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .hero-art .can.r{left:450px}
 .hero-art .floor{position:absolute;left:0;right:20px;bottom:30px;height:40px;background:radial-gradient(ellipse at 50% 50%,#c9a24a55 0,transparent 70%)}
 
+/* ---------- 楽天スーパーSALE（期間外は自動で非表示） ---------- */
+.ss{background:linear-gradient(180deg,#0c0b09,#1c1711 50%,#0c0b09);padding:56px 24px 60px;position:relative;color:#fff}
+.ss::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.ss-inner{max-width:var(--cw);margin:auto}
+.ss-head{text-align:center}
+.ss-en{font-family:Jost,Futura,"Century Gothic",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--gold)}
+.ss-head h2{margin-top:8px;font-size:clamp(28px,3.2vw,42px);font-weight:900;letter-spacing:.06em;line-height:1.4}
+.ss-head h2 span{color:#ffe66b}
+.ss-date{display:inline-flex;align-items:baseline;gap:6px;margin-top:14px;padding:6px 22px;border:1px solid var(--gold);border-radius:999px;font-size:15px;font-weight:700;color:var(--gold-l)}
+.ss-date b{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:22px;color:#fff}
+.ss-state{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#ffe66b;letter-spacing:.08em}
+.ss-pts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 0;padding:0}
+.ss-pts a{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:18px 10px 16px;background:#fff;border-radius:6px;color:var(--ink);text-decoration:none;text-align:center;transition:transform .2s}
+.ss-pts a:hover{transform:translateY(-2px)}
+.ss-pts .pt{display:flex;align-items:baseline;gap:2px;color:var(--red);font-weight:900;font-size:16px;line-height:1}
+.ss-pts .pt small{font-size:13px;margin-right:2px}
+.ss-pts .pt em{font-style:normal;font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:52px;line-height:.9}
+.ss-pts .pt.price{font-size:24px;letter-spacing:.06em;padding:12px 0 6px}
+.ss-pts b{margin-top:6px;font-size:16px;line-height:1.5}
+.ss-pts small.d{font-size:13px;color:var(--sub);line-height:1.5}
+.ss-pts small.d strong{color:var(--red)}
+.ss-sub{margin:44px 0 18px;text-align:center;font-size:22px;letter-spacing:.08em;color:var(--gold-l)}
+.ss-items{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ss-item{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;color:var(--ink)}
+.ss-item .ph{display:block;position:relative}
+.ss-item .ph img{display:block;width:100%;height:auto}
+.ss-item .ptb{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-weight:900;font-size:14px;line-height:1;padding:7px 10px;border-radius:4px}
+.ss-item .ptb em{font-style:normal;font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:22px}
+.ss-item .bd{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}
+.ss-item h4{margin:0;font-size:15px;line-height:1.5}
+.ss-item .spec{font-size:12.5px;color:var(--sub);margin:2px 0 0;line-height:1.5}
+.ss-item .price{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:26px;margin:8px 0 12px;line-height:1.2;white-space:nowrap}
+.ss-item .price small{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:12px;font-weight:500;margin-left:2px}
+.ss-item .nt{font-size:12px;color:var(--red);font-weight:700;margin:-8px 0 12px;line-height:1.5}
+.ss-item .btn{margin-top:auto;min-height:42px;font-size:14px}
+.ss-note{margin-top:18px;font-size:12.5px;color:#cfc6b4;text-align:center;line-height:1.8}
+.tag.ss{border-color:var(--red);color:#fff;background:var(--red);font-weight:700}
+@media(max-width:760px){
+  .ss{padding:40px 16px 44px}
+  .ss-en{font-size:12px}
+  .ss-date{font-size:13px;padding:5px 16px}
+  .ss-date b{font-size:18px}
+  .ss-pts{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .ss-pts a{padding:14px 6px 12px}
+  .ss-pts .pt em{font-size:44px}
+  .ss-pts .pt.price{font-size:20px}
+  .ss-pts b{font-size:14.5px}
+  .ss-pts small.d{font-size:12px}
+  .ss-sub{margin:34px 0 14px;font-size:18px}
+  .ss-items{grid-template-columns:1fr 1fr;gap:8px}
+  .ss-item .bd{padding:10px 10px 12px}
+  .ss-item h4{font-size:14px}
+  .ss-item .price{font-size:22px}
+}
 /* ---------- nav ---------- */
 .nav{display:flex;justify-content:flex-start;align-items:stretch;gap:0;padding:0 28px;background:var(--black2);border-top:1px solid #c9a24a40;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:10}
 .nav-toggle{display:none}
@@ -105,6 +159,10 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
   .nav .nav-title{font-size:16px;letter-spacing:.1em;padding-right:14px}
   .nav-links a{flex:1 1 auto;min-width:0;max-width:none;padding:14px 8px;font-size:13px;letter-spacing:.02em;gap:4px}
   .nav-links a::after{display:none}
+}
+/* スーパーSALE中はメニューが1つ増えるので、狭いPCでは左の「DREAM CRAFT」を外す */
+@media(min-width:761px) and (max-width:1099px){
+  .nav.has-ss .nav-title{display:none}
 }
 .nav a{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:16px 22px;font-size:15px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--gold-l);border-left:1px solid #c9a24a33;transition:background .2s,color .2s}
 .nav a:last-child{border-right:1px solid #c9a24a33}
@@ -735,6 +793,27 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
 (()=>{const box=document.getElementById('camp');box.querySelectorAll('a[data-end]').forEach(a=>{if(Date.now()>new Date(a.dataset.end).getTime())a.remove()});const row=box.querySelector('.camp-inner');if(row&&!row.querySelector('a'))row.remove();if(!box.querySelector('a'))box.remove()})();
 </script>
 
+<!-- ===== 楽天スーパーSALE（2026/12/4 20:00〜12/11 1:59。終了後は自動で非表示） ===== -->
+<section class="ss" id="ss">
+  <div class="ss-inner">
+    <div class="ss-head"><p class="ss-en">RAKUTEN SUPER SALE</p><h2>楽天スーパーSALE<br class="sp-br">期間中は<span>ポイントアップ</span></h2><p class="ss-date"><b>12.4</b>（金）20:00 〜 <b>12.11</b>（金）1:59</p><span class="ss-state"></span></div>
+    <ul class="ss-pts">
+      <li><a href="#original"><span class="pt"><small>ポイント</small><em>10</em>倍</span><b>Fセット・Sセット</b><small class="d">ノンアル12種／サッポロ＋おつまみ</small></a></li>
+      <li><a href="#original"><span class="pt"><small>ポイント</small><em>5</em>倍</span><b>オリジナルギフト</b><small class="d">F・Sセット以外のビール・日本酒・ウイスキー</small></a></li>
+      <li><a href="#ham"><span class="pt"><small>ポイント</small><em>3</em>倍</span><b>ハムギフト</b><small class="d">丸大食品は<strong>ポイント5倍</strong></small></a></li>
+      <li><a href="#gifts"><span class="pt price">価格改定</span><b>サントリー・サッポロ</b><small class="d">ビールギフトがお求めやすく</small></a></li>
+    </ul>
+    <h3 class="ss-sub">ケースビールもスーパーSALEで</h3>
+    <div class="ss-items">
+      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901777185272-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kinmugi.jpg" width="600" height="600" alt="サントリー 金麦 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>3</em>倍</span></a><div class="bd"><h4>サントリー 金麦</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price" data-kin>7,898<small>円（税込）</small></p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901777185272-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
+      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901777230071-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kinmugi-off.jpg" width="600" height="600" alt="サントリー 金麦 糖質75%オフ 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>3</em>倍</span></a><div class="bd"><h4>サントリー 金麦 糖質75%オフ</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price" data-kin>7,898<small>円（税込）</small></p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901777230071-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
+      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901777359192-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kinmugi-hojun.jpg" width="600" height="600" alt="サントリー 金麦 豊潤 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>3</em>倍</span></a><div class="bd"><h4>サントリー 金麦 豊潤</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price" data-kin>7,898<small>円（税込）</small></p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901777359192-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
+      <div class="ss-item"><a class="ph" href="https://item.rakuten.co.jp/d-craft/4901880905958-sbl-2/" target="_blank" rel="noopener"><img src="img/ss-kurolabel.jpg" width="600" height="600" alt="サッポロ 黒ラベル 350ml × 48本（2ケース）" loading="lazy"><span class="ptb">ポイント<em>5</em>倍</span></a><div class="bd"><h4>サッポロ 黒ラベル</h4><p class="spec">350ml × 48本（2ケース）・本州送料無料</p><p class="price">9,000<small>円（税込）</small></p><p class="nt">サッポロのメーカークーポンは9,000円から利用可能</p><a class="btn red" href="https://item.rakuten.co.jp/d-craft/4901880905958-sbl-2/" target="_blank" rel="noopener">商品ページへ</a></div></div>
+    </div>
+    <p class="ss-note">※ポイント倍率・価格はスーパーSALE期間中のものです。詳しくは各商品ページでご確認ください。</p>
+  </div>
+</section>
+
 <section class="noshi" id="noshi">
   <div class="noshi-inner">
     <div class="shead">
@@ -806,7 +885,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
         <ul><li>350ml × 11缶</li><li>プレモル4・香るエール3・黒2・マスターズドリーム1・水泉動1</li></ul>
         <p class="note">定番のプレモルから香るエール、黒、マスターズドリーム、冬限定の水泉動まで。5つの味を少しずつ楽しめます。</p>
         <div class="bb-say"><img src="img/bigboss-boss.png" width="240" height="240" alt="" loading="lazy"><p>5種類の飲み比べは、開けたときの楽しさが段違い。どなたに贈っても外さない、イチオシです。</p></div>
-        <p class="price">2,966<small>円（税込）</small></p>
+        <p class="price" data-ssp="2819">2,966<small>円（税込）</small></p>
         <div class="btn-row"><a class="btn red buy" href="https://item.rakuten.co.jp/d-craft/4901777297517/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="https://my.bookmark.rakuten.co.jp/?func=reg&amp;svid=101&amp;shop_bid=296346&amp;iid=10004842&amp;itype=1" target="_blank" rel="noopener" aria-label="プレモル 5種セット VM3Sをお気に入りに登録" title="お気に入りに登録"></a></div>
       </div>
     </div>
@@ -836,7 +915,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
         <ul><li>350ml × 12缶</li><li>ヱビス3・プレミアムエール3・プレミアムブラック3・麦紡ぐ3</li></ul>
         <p class="note">定番のヱビスに、華やかなプレミアムエール、深いコクのプレミアムブラック、麦紡ぐ。ヱビスの魅力を一箱で味わえます。</p>
         <div class="bb-say"><img src="img/bigboss-boss.png" width="240" height="240" alt="" loading="lazy"><p>目上の方への贈り物なら、やっぱりヱビス。4種の飲み比べで、特別感もしっかり伝わります。</p></div>
-        <p class="price">2,966<small>円（税込）</small></p>
+        <p class="price" data-ssp="2899">2,966<small>円（税込）</small></p>
         <div class="btn-row"><a class="btn red buy" href="https://item.rakuten.co.jp/d-craft/4901880884147-nsi/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="https://my.bookmark.rakuten.co.jp/?func=reg&amp;svid=101&amp;shop_bid=296346&amp;iid=10015136&amp;itype=1" target="_blank" rel="noopener" aria-label="ヱビス 4種飲み比べセット YEF3Dをお気に入りに登録" title="お気に入りに登録"></a></div>
       </div>
     </div>
@@ -862,7 +941,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
       <div>
         <span class="lead">DREAM CRAFT ｜ 15種の飲み比べ</span>
         <h3>究極15種 ビールセット</h3>
-        <div class="tags"><span class="tag">Gセット</span><span class="tag when" data-when="2026年11月6日発売">予約・2026年11月6日発売</span><span class="tag">本州送料無料</span></div>
+        <div class="tags"><span class="tag ss" data-sspt="5" hidden></span><span class="tag">Gセット</span><span class="tag when" data-when="2026年11月6日発売">予約・2026年11月6日発売</span><span class="tag">本州送料無料</span></div>
         <ul><li>350ml × 15缶</li><li>マスターズドリーム 水泉動・干支デザイン缶・オリオンビールなど15種</li></ul>
         <p class="note">4大メーカーのプレミアムビールに、限定醸造の水泉動や干支デザイン缶、オリオンビールまで。ドリームクラフトが選んだ15種を一箱に詰めました。</p>
         <div class="bb-say"><img src="img/bigboss-boss.png" width="240" height="240" alt="" loading="lazy"><p>お店で組んだ自慢のセットです。ビール好きの方に贈れば、きっと話が弾みますよ。</p></div>
@@ -877,9 +956,9 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
       <div>
         <span class="lead">DREAM CRAFT ｜ ノンアルコール</span>
         <h3>ノンアルコールビール 12種セット</h3>
-        <div class="tags"><span class="tag">Fセット</span><span class="tag nonalc">ノンアルコール</span><span class="tag now">発売中</span><span class="tag">送料無料</span></div>
-        <ul><li>350ml × 12缶</li><li>オールフリー・ドライゼロ・パーフェクトフリー・ラガーゼロなど4社12種</li></ul>
-        <p class="note">サントリー・アサヒ・キリン・サッポロのノンアルコールビールを12種。お酒を飲まない方や、車を運転される方への贈り物にも安心です。</p>
+        <div class="tags"><span class="tag ss" data-sspt="10" hidden></span><span class="tag">Fセット</span><span class="tag nonalc">ノンアルコール</span><span class="tag now">発売中</span><span class="tag">送料無料</span></div>
+        <ul><li>350ml × 12缶</li><li>オールフリー・ドライゼロ・カラダフリー・パーフェクトフリー・バドワイザー ZEROなど12種</li></ul>
+        <p class="note">サントリー・アサヒ・キリン・サッポロに、バドワイザー ZEROも入ったノンアルコールビール12種。お酒を飲まない方や、車を運転される方への贈り物にも安心です。</p>
         <div class="bb-say"><img src="img/bigboss-boss.png" width="240" height="240" alt="" loading="lazy"><p>飲めない方にも「ビールの気分」を贈れるセット。ノンアルでも飲み比べが楽しめます。</p></div>
         <p class="price">3,281<small>円（税込）</small></p>
         <div class="btn-row"><a class="btn red buy" href="https://item.rakuten.co.jp/d-craft/2140110000779/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="https://my.bookmark.rakuten.co.jp/?func=reg&amp;svid=101&amp;shop_bid=296346&amp;iid=10015083&amp;itype=1" target="_blank" rel="noopener" aria-label="ノンアルコールビール 12種セット Fセットをお気に入りに登録" title="お気に入りに登録"></a></div>
@@ -1034,18 +1113,18 @@ const FAV=rid=>'https://my.bookmark.rakuten.co.jp/?func=reg&svid=101&shop_bid=29
 /* 商品データ（価格はドリームクラフト楽天市場店の商品ページより・2026年10月27日時点）
    brand：メーカー／cat：テーマ（classic 定番・limited 限定醸造・eto 干支や飲み比べ・family ファミリー） */
 const products=[
- {brand:'suntory',rid:'10022420',id:'BPF3S',cat:'classic',name:'ザ・プレミアム・モルツ ギフトセット',cans:12,spec:'350ml × 12缶',inside:'プレモル12本',price:2966,url:'4901777270022',img:'item-bpf3s.png',w:540,h:352,tag:'定番の味を贈る',when:'now'},
+ {brand:'suntory',rid:'10022420',id:'BPF3S',cat:'classic',name:'ザ・プレミアム・モルツ ギフトセット',cans:12,spec:'350ml × 12缶',inside:'プレモル12本',price:2966,ssp:2766,url:'4901777270022',img:'item-bpf3s.png',w:540,h:352,tag:'定番の味を贈る',when:'now'},
  {brand:'suntory',rid:'10024553',id:'BPF4S',cat:'classic',name:'ザ・プレミアム・モルツ ギフトセット',cans:15,spec:'350ml × 15缶',inside:'プレモル15本',price:3899,url:'4901777394346',img:'item-bpf4s.png',w:620,h:524,tag:'定番の味を贈る',when:'now'},
- {brand:'suntory',rid:'10008191',id:'BPF5S',cat:'classic',name:'ザ・プレミアム・モルツ ギフトセット',cans:19,spec:'350ml × 19缶',inside:'プレモル19本',price:4899,url:'4901777270046',img:'item-bpf5s.png',w:632,h:394,tag:'たっぷり楽しむ定番',when:'now'},
- {brand:'suntory',rid:'10004842',id:'VM3S',cat:'limited',name:'プレモル 5種セット',cans:11,spec:'350ml × 11缶',inside:'プレモル4・香るエール3・黒2・マスターズドリーム1・<b>水泉動1</b>',price:2966,url:'4901777297517',img:'item-vm3s.png',w:587,h:377,tag:'限定醸造入り',when:'2026年10月27日発売'},
+ {brand:'suntory',rid:'10008191',id:'BPF5S',cat:'classic',name:'ザ・プレミアム・モルツ ギフトセット',cans:19,spec:'350ml × 19缶',inside:'プレモル19本',price:4899,ssp:4466,url:'4901777270046',img:'item-bpf5s.png',w:632,h:394,tag:'たっぷり楽しむ定番',when:'now'},
+ {brand:'suntory',rid:'10004842',id:'VM3S',cat:'limited',name:'プレモル 5種セット',cans:11,spec:'350ml × 11缶',inside:'プレモル4・香るエール3・黒2・マスターズドリーム1・<b>水泉動1</b>',price:2966,ssp:2819,url:'4901777297517',img:'item-vm3s.png',w:587,h:377,tag:'限定醸造入り',when:'2026年10月27日発売'},
  {brand:'suntory',rid:'10006280',id:'VM4S',cat:'limited',name:'プレモル 5種セット',cans:14,spec:'350ml × 14缶',inside:'プレモル4・香るエール3・黒3・マスターズドリーム2・<b>水泉動2</b>',price:3899,url:'4901777302709',img:'item-vm4s.png',w:571,h:417,tag:'限定醸造入り',when:'2026年10月27日発売'},
- {brand:'suntory',rid:'10023145',id:'VM5S',cat:'limited',name:'プレモル 5種セット',cans:18,spec:'350ml × 18缶',inside:'プレモル4・香るエール4・黒4・マスターズドリーム3・<b>水泉動3</b>',price:4899,url:'4901777297494',img:'item-vm5s.png',w:555,h:496,tag:'限定醸造入り',when:'2026年10月27日発売'},
+ {brand:'suntory',rid:'10023145',id:'VM5S',cat:'limited',name:'プレモル 5種セット',cans:18,spec:'350ml × 18缶',inside:'プレモル4・香るエール4・黒4・マスターズドリーム3・<b>水泉動3</b>',price:4899,ssp:4618,url:'4901777297494',img:'item-vm5s.png',w:555,h:496,tag:'限定醸造入り',when:'2026年10月27日発売'},
  {brand:'suntory',rid:'10008213',id:'DMD3S',cat:'limited',name:'「夢」マスターズドリーム ダブルセット',cans:10,spec:'350ml × 10缶',inside:'マスターズドリーム5・<b>水泉動5</b>',price:2966,url:'4901777319035',img:'item-dmd3s.png',w:494,h:620,tag:'水泉動をいちばん多く',when:'2026年10月27日発売'},
- {brand:'suntory',rid:'10023141',id:'BPCK3S',cat:'eto',name:'プレモル 干支デザインセット',cans:12,spec:'350ml × 12缶',inside:'<b>干支デザイン缶12</b>',price:2966,url:'4901777423923',img:'item-bpck3s.png',w:540,h:353,tag:'お年賀にもおすすめ',when:'2026年10月27日発売',eto:'全部が干支缶'},
- {brand:'suntory',rid:'10022445',id:'BP5AG',cat:'eto',name:'サントリー 7種飲み比べセット',cans:18,spec:'350ml × 18缶',inside:'<b>干支デザイン8</b>・香るエール2・黒2・余白の贅沢2・純生2・生ビール1・東京クラフト1',price:4899,url:'4901777419131',img:'item-bp5ag.png',w:557,h:451,tag:'干支缶たっぷり',when:'2026年10月27日発売',eto:'干支缶8本'},
- {brand:'suntory',rid:'10010852',id:'BP3AG',cat:'eto',name:'サントリー 6種飲み比べセット',cans:11,spec:'350ml × 11缶',inside:'<b>干支デザイン3</b>・香るエール2・余白の贅沢2・純生2・生ビール1・東京クラフト1',price:2966,url:'4901777323834',img:'item-bp3ag.png',w:612,h:436,tag:'いろいろな味を少しずつ',when:'2026年10月27日発売',eto:'干支缶3本'},
+ {brand:'suntory',rid:'10023141',id:'BPCK3S',cat:'eto',name:'プレモル 干支デザインセット',cans:12,spec:'350ml × 12缶',inside:'<b>干支デザイン缶12</b>',price:2966,ssp:2866,url:'4901777423923',img:'item-bpck3s.png',w:540,h:353,tag:'お年賀にもおすすめ',when:'2026年10月27日発売',eto:'全部が干支缶'},
+ {brand:'suntory',rid:'10022445',id:'BP5AG',cat:'eto',name:'サントリー 7種飲み比べセット',cans:18,spec:'350ml × 18缶',inside:'<b>干支デザイン8</b>・香るエール2・黒2・余白の贅沢2・純生2・生ビール1・東京クラフト1',price:4899,ssp:4389,url:'4901777419131',img:'item-bp5ag.png',w:557,h:451,tag:'干支缶たっぷり',when:'2026年10月27日発売',eto:'干支缶8本'},
+ {brand:'suntory',rid:'10010852',id:'BP3AG',cat:'eto',name:'サントリー 6種飲み比べセット',cans:11,spec:'350ml × 11缶',inside:'<b>干支デザイン3</b>・香るエール2・余白の贅沢2・純生2・生ビール1・東京クラフト1',price:2966,ssp:2828,url:'4901777323834',img:'item-bp3ag.png',w:612,h:436,tag:'いろいろな味を少しずつ',when:'2026年10月27日発売',eto:'干支缶3本'},
  {brand:'suntory',rid:'10025769',id:'PM6B',cat:'eto',name:'プレモル 2種6缶セット',cans:6,spec:'350ml × 6缶',inside:'<b>干支デザイン3・香るエール 干支デザイン3</b>',price:2398,url:'2180000000410',img:'set-pm6b.jpg',w:600,h:600,photo:true,tag:'当店オリジナル箱',when:'2026年11月25日発売',eto:'2種の干支缶'},
- {brand:'suntory',rid:'10008200',id:'FJ3S',cat:'family',name:'プレモル ファミリーセット',cans:15,spec:'ビール9缶＋果汁6缶',inside:'プレモル5・香るエール4・なっちゃんプレミアム100（オレンジ・りんご・白ぶどう）各2',price:2966,url:'4901777271487',img:'item-fj3s.png',w:620,h:421,tag:'ご家族への贈り物に',when:'2026年10月27日発売'},
+ {brand:'suntory',rid:'10008200',id:'FJ3S',cat:'family',name:'プレモル ファミリーセット',cans:15,spec:'ビール9缶＋果汁6缶',inside:'プレモル5・香るエール4・なっちゃんプレミアム100（オレンジ・りんご・白ぶどう）各2',price:2966,ssp:2938,url:'4901777271487',img:'item-fj3s.png',w:620,h:421,tag:'ご家族への贈り物に',when:'2026年10月27日発売'},
  {brand:'asahi',rid:'10008190',id:'AS-3N',cat:'classic',name:'アサヒ スーパードライ ギフトセット',cans:12,spec:'350ml × 10缶・500ml × 2缶',inside:'スーパードライ12本',price:2966,url:'4901004010988',img:'as3n.jpg',w:600,h:600,photo:true,tag:'辛口の定番',when:'now'},
  {brand:'asahi',rid:'10004889',id:'AS-5N',cat:'classic',name:'アサヒ スーパードライ ギフトセット',cans:21,spec:'350ml × 21缶',inside:'スーパードライ21本',price:4899,url:'4901004018601',img:'as5n.jpg',w:600,h:600,photo:true,tag:'たっぷり21本',when:'now'},
  {brand:'asahi',rid:'10021016',id:'SJ-3N',cat:'classic',name:'アサヒ スーパードライ 生ジョッキ缶セット',cans:12,spec:'340ml × 10缶・485ml × 2缶',inside:'<b>生ジョッキ缶12本</b>',price:2966,url:'4901004057426',img:'sj3n.jpg',w:600,h:600,photo:true,tag:'泡が楽しい生ジョッキ缶',when:'now'},
@@ -1060,14 +1139,14 @@ const products=[
  {brand:'kirin',rid:'10021423',id:'K-PI3',cat:'classic',name:'キリン 一番搾り プレミアム ギフトセット',cans:12,spec:'350ml × 12缶',inside:'<b>一番搾り プレミアム12本</b>',price:3097,url:'4901411056227',img:'k-pi3.jpg',w:600,h:600,photo:true,tag:'ちょっと贅沢な一番搾り',when:'now'},
  {brand:'kirin',rid:'10022468',id:'K-IPF3',cat:'eto',name:'キリン 一番搾り 3種飲み比べセット',cans:12,spec:'350ml × 10缶・500ml × 2缶',inside:'一番搾り6・黒生3・プレミアム3',price:2966,url:'4901411089706',img:'k-ipf3.jpg',w:600,h:600,photo:true,tag:'3種の飲み比べ',when:'now'},
  {brand:'kirin',rid:'10022493',id:'K-NRL3',cat:'classic',name:'キリン ラガービール ギフトセット',cans:12,spec:'350ml × 10缶・500ml × 2缶',inside:'ラガービール12本',price:3097,url:'2101900000508',img:'k-nrl3.jpg',w:600,h:600,photo:true,tag:'苦みのきいた王道',when:'now'},
- {brand:'sapporo',rid:'10008212',id:'KS3D',cat:'classic',name:'サッポロ 黒ラベル ギフトセット',cans:10,spec:'350ml × 10缶',inside:'黒ラベル10本',price:2968,url:'4901880859725',img:'ks3d.jpg',w:600,h:600,photo:true,tag:'生ビールの定番',when:'now'},
+ {brand:'sapporo',rid:'10008212',id:'KS3D',cat:'classic',name:'サッポロ 黒ラベル ギフトセット',cans:10,spec:'350ml × 10缶',inside:'黒ラベル10本',price:2968,ssp:2899,url:'4901880859725',img:'ks3d.jpg',w:600,h:600,photo:true,tag:'生ビールの定番',when:'now'},
  {brand:'sapporo',rid:'10008195',id:'YE3D',cat:'classic',name:'ヱビスビール ギフトセット',cans:12,spec:'350ml × 12缶',inside:'ヱビスビール12本',price:2998,url:'4901880879976',img:'ye3d.jpg',w:600,h:600,photo:true,tag:'贈り物の定番ヱビス',when:'now'},
  {brand:'sapporo',rid:'10007585',id:'YE4DN',cat:'classic',name:'ヱビスビール ギフトセット',cans:15,spec:'350ml × 15缶',inside:'ヱビスビール15本',price:3899,url:'4901880879952',img:'ye4dn.jpg',w:600,h:600,photo:true,tag:'贈り物の定番ヱビス',when:'now'},
  {brand:'sapporo',rid:'10008194',id:'YE5DT',cat:'classic',name:'ヱビスビール ギフトセット',cans:20,spec:'350ml × 20缶',inside:'ヱビスビール20本',price:4469,url:'4901880879943',img:'ye5dt.jpg',w:600,h:600,photo:true,tag:'たっぷり20本',when:'now'},
- {brand:'sapporo',rid:'10015136',id:'YEF3D',cat:'eto',name:'ヱビス 4種飲み比べセット',cans:12,spec:'350ml × 12缶',inside:'ヱビス3・プレミアムエール3・プレミアムブラック3・麦紡ぐ3',price:2966,url:'4901880884147-nsi',img:'yef3d.jpg',w:600,h:600,photo:true,tag:'4種の飲み比べ',when:'now'},
- {brand:'sapporo',rid:'10015141',id:'YEF4D',cat:'eto',name:'ヱビス 4種飲み比べセット',cans:15,spec:'350ml × 15缶',inside:'ヱビス6・プレミアムエール3・プレミアムブラック3・麦紡ぐ3',price:3639,url:'4901880884130-nsi',img:'yef4d.jpg',w:600,h:600,photo:true,tag:'4種の飲み比べ',when:'now'},
- {brand:'sapporo',rid:'10007641',id:'YEF5DT',cat:'eto',name:'ヱビス 4種飲み比べセット',cans:20,spec:'350ml × 20缶',inside:'ヱビス8・プレミアムエール6・プレミアムブラック3・麦紡ぐ3',price:4522,url:'4901880884123-asu',img:'yef5dt.jpg',w:600,h:600,photo:true,tag:'4種の飲み比べ',when:'now'},
- {brand:'sapporo',rid:'10014955',id:'YEV3DEC',cat:'limited',name:'ヱビス 5種セット（EC限定）',cans:11,spec:'350ml × 11缶',inside:'ヱビス2・プレミアムエール2・プレミアムブラック2・<b>星月夜2</b>・麦紡ぐ3',price:2966,url:'4901880897581-ec',img:'yev3dec.jpg',w:600,h:600,photo:true,tag:'EC限定の5種',when:'2026年11月25日発売'}
+ {brand:'sapporo',rid:'10015136',id:'YEF3D',cat:'eto',name:'ヱビス 4種飲み比べセット',cans:12,spec:'350ml × 12缶',inside:'ヱビス3・プレミアムエール3・プレミアムブラック3・麦紡ぐ3',price:2966,ssp:2899,url:'4901880884147-nsi',img:'yef3d.jpg',w:600,h:600,photo:true,tag:'4種の飲み比べ',when:'now'},
+ {brand:'sapporo',rid:'10015141',id:'YEF4D',cat:'eto',name:'ヱビス 4種飲み比べセット',cans:15,spec:'350ml × 15缶',inside:'ヱビス6・プレミアムエール3・プレミアムブラック3・麦紡ぐ3',price:3639,ssp:3633,url:'4901880884130-nsi',img:'yef4d.jpg',w:600,h:600,photo:true,tag:'4種の飲み比べ',when:'now'},
+ {brand:'sapporo',rid:'10007641',id:'YEF5DT',cat:'eto',name:'ヱビス 4種飲み比べセット',cans:20,spec:'350ml × 20缶',inside:'ヱビス8・プレミアムエール6・プレミアムブラック3・麦紡ぐ3',price:4522,ssp:4464,url:'4901880884123-asu',img:'yef5dt.jpg',w:600,h:600,photo:true,tag:'4種の飲み比べ',when:'now'},
+ {brand:'sapporo',rid:'10014955',id:'YEV3DEC',cat:'limited',name:'ヱビス 5種セット（EC限定）',cans:11,spec:'350ml × 11缶',inside:'ヱビス2・プレミアムエール2・プレミアムブラック2・<b>星月夜2</b>・麦紡ぐ3',price:2966,ssp:2957,url:'4901880897581-ec',img:'yev3dec.jpg',w:600,h:600,photo:true,tag:'EC限定の5種',when:'2026年11月25日発売'}
 ];
 const BRANDS={suntory:{name:'サントリー',en:'SUNTORY',c:'#1f3d8a'},asahi:{name:'アサヒ',en:'ASAHI',c:'#5f6b78'},kirin:{name:'キリン',en:'KIRIN',c:'#b3121b'},sapporo:{name:'サッポロ',en:'SAPPORO',c:'#c9a24a'}};
 /* ドリームクラフト オリジナルギフト（税込・2026年10月28日時点） */
@@ -1081,7 +1160,7 @@ const originals=[
  {cat:'beer',rid:'10019763',id:'Sセット',name:'サッポロ ビールセット',spec:'350ml × 12缶＋おつまみ2個',inside:'ラガー2・黒ラベル2・ヱビス4種など12本＋チーズスナック2個',price:4380,url:'2101900000300',img:'gft-s.jpg',tag:'おつまみ付き',when:'2026年10月30日発売'},
  {cat:'beer',rid:'10008901',id:'Gセット',name:'究極15種 ビールセット',spec:'350ml × 15缶',inside:'<b>マスターズドリーム 水泉動</b>・干支デザイン缶・オリオンビールなど15種',price:5380,url:'2101900000171',img:'gft-g.jpg',tag:'限定醸造・クラフト入り',when:'2026年11月6日発売'},
  {cat:'light',rid:'10023834',id:'Qセット',name:'ハイボール 6種セット',spec:'350ml × 6缶',inside:'角ハイボール・濃いめ・大山・山陰・三郎丸・ジャックダニエル＆コカ・コーラ',price:2780,url:'2114900000553',img:'gft-q.jpg',tag:'ハイボール好きの方へ',when:'now'},
- {cat:'light',rid:'10015083',id:'Fセット',name:'ノンアルコールビール 12種セット',spec:'350ml × 12缶',inside:'オールフリー・ドライゼロ・パーフェクトフリー・ラガーゼロなど12種',price:3281,url:'2140110000779',img:'gft-f.jpg',tag:'お酒を飲まない方へ',when:'now',ship:'送料無料',nonalc:true},
+ {cat:'light',rid:'10015083',id:'Fセット',name:'ノンアルコールビール 12種セット',spec:'350ml × 12缶',inside:'オールフリー・ドライゼロ・カラダフリー・バドワイザー ZEROなど12種',price:3281,url:'2140110000779',img:'gft-f.jpg',tag:'お酒を飲まない方へ',when:'now',ship:'送料無料',nonalc:true},
  {cat:'whisky',rid:'10014279',id:'5種',name:'世界のウイスキー 5種セット',spec:'180ml・200ml × 5本＋干支コースター',inside:'角瓶・ジムビーム・ブラック＆ホワイト・ホワイトホース・デュワーズ',price:4690,url:'2108120000431',img:'gft-whisky5.jpg',tag:'干支コースター付き',when:'now'},
  {cat:'sake',rid:'10021295',id:'5選 vol.2',name:'金賞受賞酒 5選',spec:'300ml × 5本',inside:'北秋田 大吟醸・奥の松・蓬莱・仁勇・七賢',price:3488,url:'2180010000745',img:'gft-sake5-2.jpg',tag:'金賞受賞酒の飲み比べ',when:'now'},
  {cat:'sake',rid:'10017025',id:'8選 vol.1',name:'辛口 王道飲み比べ 8選',spec:'180ml × 8本',inside:'八海山・初孫・高清水・梅一輪・土佐鶴など辛口8種',price:3698,url:'2180010000332',img:'gft-sake8-1.jpg',tag:'辛口好きの方へ',when:'now'},
@@ -1104,6 +1183,14 @@ const hams=[
  {maker:'伊藤ハム',rid:'10026254',id:'GM-5',name:'伊藤ハム 伝承献呈',price:4599,url:'4901231050436',img:'ham-gm5.jpg',inside:'ロースハム・ホワイトロースハム・焼豚・グリルドポーク・あらびきステーキ・ローフ',ship:'11月10日以降発送'}
 ];
 const yen=n=>n.toLocaleString('ja-JP');
+/* 楽天スーパーSALE：12/11 1:59 までは改定後の価格（ssp）とポイント倍率を表示し、過ぎたら自動で元に戻す */
+const SS_START=Date.parse('2026-12-04T20:00:00+09:00'),SS_END=Date.parse('2026-12-11T01:59:59+09:00'),NOW=Date.now();
+const SS_LIVE=NOW<=SS_END,SS_ON=NOW>=SS_START&&SS_LIVE;
+if(SS_LIVE)products.forEach(p=>{if(p.ssp)p.price=p.ssp});
+const ssPtOrig=o=>/^[FS]セット$/.test(o.id)?10:5, ssPtHam=h=>h.maker==='丸大食品'?5:3;
+/* バッジ：開始前は「12/4 20時〜」、期間中は「スーパーSALE中」 */
+const SS_LBL=SS_ON?'スーパーSALE中':'12/4 20時〜';
+const ssTag=n=>SS_LIVE?`<span class="tag ss">${SS_LBL} P${n}倍</span>`:'';
 const link=p=>ITEM+p.url+'/';
 /* 発売日（日本時間）の0時を過ぎたら「予約・〇月〇日発売」→「発売中」に自動で切り替え */
 const released=w=>{const m=/(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(w||'');return !!m&&Date.now()>=Date.UTC(+m[1],m[2]-1,+m[3])-9*3600e3};
@@ -1125,7 +1212,7 @@ document.querySelector('#masters-grid').innerHTML=products.filter(p=>p.cat==='li
 document.querySelector('#all-grid').innerHTML=products.map(card).join('');
 document.querySelector('#brands').innerHTML=Object.entries(BRANDS).map(([k,b])=>`<button type="button" class="brand-card" data-brand="${k}" aria-pressed="false" style="--bc:${b.c}"><span class="en">${b.en}</span><b>${b.name}</b><small>商品を見る</small></button>`).join('');
 document.querySelector('#ham-grid').innerHTML=hams.slice().sort((a,b)=>a.price-b.price).map(h=>`<article class="product" data-maker="${h.maker}">
-    <div class="tags"><span class="tag">送料無料</span><span class="tag when">${h.ship}</span></div>
+    <div class="tags">${ssTag(ssPtHam(h))}<span class="tag">送料無料</span><span class="tag when">${h.ship}</span></div>
     <a class="ph photo" href="${ITEM+h.url}/" target="_blank" rel="noopener"><img src="img/${h.img}" width="600" height="600" alt="${h.name} ${h.id}" loading="lazy"></a>
     <div class="info"><p class="maker">${h.maker}</p>
     <h3>${h.name}</h3>
@@ -1135,7 +1222,7 @@ document.querySelector('#ham-grid').innerHTML=hams.slice().sort((a,b)=>a.price-b
     <div class="btn-row"><a class="btn red buy" href="${ITEM+h.url}/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="${FAV(h.rid)}" target="_blank" rel="noopener" aria-label="${h.name} ${h.id}をお気に入りに登録" title="お気に入りに登録"></a></div>
   </article>`).join('');
 document.querySelector('#orig-grid').innerHTML=originals.map(o=>`<article class="product" data-orig="${o.cat}">
-    <div class="tags">${o.nonalc?'<span class="tag nonalc">ノンアルコール</span>':''}<span class="tag">${o.tag}</span>${whenTag(o.when)}</div>
+    <div class="tags">${ssTag(ssPtOrig(o))}${o.nonalc?'<span class="tag nonalc">ノンアルコール</span>':''}<span class="tag">${o.tag}</span>${whenTag(o.when)}</div>
     <a class="ph photo cover" href="${ITEM+o.url}/" target="_blank" rel="noopener"><img src="img/${o.img}" width="600" height="600" alt="${o.name} ${o.id}" loading="lazy"></a>
     <div class="info"><p class="maker orig">オリジナル｜${ORIG_CAT[o.cat]}</p>
     <h3>${o.name}</h3>
@@ -1144,6 +1231,16 @@ document.querySelector('#orig-grid').innerHTML=originals.map(o=>`<article class=
     <p class="price">${yen(o.price)}<small>円（税込）</small></p><p class="ship">${o.ship||'本州送料無料'}</p></div>
     <div class="btn-row"><a class="btn red buy" href="${ITEM+o.url}/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="${FAV(o.rid)}" target="_blank" rel="noopener" aria-label="${o.name}をお気に入りに登録" title="お気に入りに登録"></a></div>
   </article>`).join('');
+/* スーパーSALE：コーナー・PICK UP・メニューの表示切り替え */
+(()=>{const sec=document.getElementById('ss');
+  if(!SS_LIVE){sec.remove();document.querySelectorAll('[data-sspt]').forEach(e=>e.remove());return}
+  sec.querySelector('.ss-state').textContent=SS_ON?'ただいま開催中':'12月4日（金）20:00スタート';
+  document.querySelectorAll('[data-sspt]').forEach(e=>{e.textContent=SS_LBL+' P'+e.dataset.sspt+'倍';e.hidden=false});
+  document.querySelectorAll('[data-ssp]').forEach(e=>{e.firstChild.textContent=yen(+e.dataset.ssp)});
+  /* 金麦2ケースは12/4 0:00から 7,898円（それまでは 7,998円） */
+  if(NOW<Date.parse('2026-12-04T00:00:00+09:00'))document.querySelectorAll('[data-kin]').forEach(e=>{e.firstChild.textContent='7,998'});
+  const nl=document.getElementById('nav-links');nl.insertAdjacentHTML('afterbegin','<a href="#ss">スーパーSALE</a>');nl.parentNode.classList.add('has-ss');
+})();
 /* オリジナルギフト：種類で絞り込み */
 (()=>{const oc=[...document.querySelectorAll('#orig-grid .product')],ob=[...document.querySelectorAll('[data-orig]')].filter(b=>b.tagName==='BUTTON');
   ob.forEach(b=>b.addEventListener('click',()=>{oc.forEach(c=>{c.hidden=!(b.dataset.orig==='all'||c.dataset.orig===b.dataset.orig);c.classList.add('in')});ob.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));const n=oc.filter(c=>!c.hidden).length,g=document.querySelector('#orig-grid');g.classList.toggle('single',n===1);g.classList.toggle('double',n===2);if(window.fitText)window.fitText()}))})();
