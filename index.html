@@ -117,7 +117,11 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .ss-pick .ship{font-size:12px;color:var(--sub)}
 .ss-pick .btn-row{margin-top:14px}
 .ss-more{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:20px}
-.ss-more p{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:4px 8px;padding:10px 22px;border:1px solid var(--gold);border-radius:6px;font-size:14px;color:#e6dfd0}
+.ss-more p,.ss-more a{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:4px 8px;padding:10px 22px;border:1px solid var(--gold);border-radius:6px;font-size:14px;color:#e6dfd0}
+.ss-more a{text-decoration:none;transition:background .2s}
+.ss-more a:hover{background:#c9a24a26}
+.ss-more .go{font-style:normal;font-size:12px;font-weight:700;color:var(--black);background:var(--gold);padding:1px 10px 1px 12px;border-radius:999px;align-self:center}
+.ss-more .go::after{content:" ›"}
 .ss-more span{font-size:16px;font-weight:700;color:#fff}
 .ss-more b{font-size:16px;color:#ffe66b}
 .ss-more small{font-size:13px}
@@ -136,7 +140,7 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
   .ss-pick .spec,.ss-pick .inside{font-size:12px}
   .ss-pick .price{font-size:24px;margin-top:6px}
   .ss-more{flex-direction:column;gap:8px;margin-top:14px}
-  .ss-more p{padding:8px 12px;font-size:13px}
+  .ss-more p,.ss-more a{padding:8px 12px;font-size:13px}
   .ss-more span,.ss-more b{font-size:15px}
           }
 /* ---------- nav ---------- */
@@ -793,7 +797,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
   <div class="ss-inner">
     <div class="ss-head"><p class="ss-en">RAKUTEN SUPER SALE</p><h2>楽天スーパーSALE<br class="sp-br">期間中は<span>ポイントアップ</span></h2><p class="ss-date"><b>12.4</b>（金）20:00 〜 <b>12.11</b>（金）1:59</p><span class="ss-state"></span></div>
     <div class="ss-picks" id="ss-picks"></div>
-    <div class="ss-more"><p><span>オリジナルギフト</span>（F・Sセット以外）<b>ポイント5倍</b></p><p><span>ハムギフト</span><b>ポイント3倍</b><small>丸大食品は<b>ポイント5倍</b></small></p></div>
+    <div class="ss-more"><p><span>オリジナルギフト</span>（F・Sセット以外）<b>ポイント5倍</b></p><a href="#ham"><span>ハムギフト</span><b>ポイント3倍</b><small>丸大食品は<b>ポイント5倍</b></small><i class="go">見る</i></a></div>
     <p class="ss-note">※ポイント倍率はスーパーSALE期間中のものです。詳しくは各商品ページでご確認ください。</p>
   </div>
 </section>
