@@ -107,7 +107,7 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .ss-pick{display:grid;grid-template-columns:44% 1fr;gap:18px;align-items:start;background:#fff;border-radius:6px;padding:18px;color:var(--ink);position:relative}
 .ss-pick .ph{display:block;position:relative}
 .ss-pick .ph img{display:block;width:100%;height:auto;border-radius:4px}
-.ss-pick .ptb{position:absolute;left:-6px;top:-6px;display:flex;align-items:baseline;gap:1px;background:var(--red);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:7px 10px 8px;border-radius:4px;box-shadow:0 4px 10px #0004}
+.ss-pick .ptb{position:absolute;left:-6px;top:-6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px;background:var(--red);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:7px 10px 8px;border-radius:4px;box-shadow:0 4px 10px #0004}
 .ss-pick .ptb em{font-style:normal;font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;font-size:30px;line-height:.8;margin:0 1px}
 .ss-pick .bd{display:flex;flex-direction:column;height:100%}
 .ss-pick .lbl{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--ink);padding:1px 10px;letter-spacing:.06em}
@@ -128,6 +128,7 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .ss-more b{font-size:16px;color:#ffe66b}
 .ss-more small{font-size:13px}
 .ss-note{margin-top:18px;font-size:12.5px;color:#cfc6b4;text-align:center;line-height:1.8}
+.ss-pick .ptb small{flex-basis:100%;font-size:11px;margin-bottom:5px}
 .tag.ss{border-color:var(--red);color:#fff;background:var(--red);font-weight:700}
 @media(max-width:760px){
   .ss{padding:40px 16px 44px}
@@ -309,7 +310,8 @@ header{position:relative;height:calc(72px * var(--s,1));background:var(--black);
 .camp a:only-child{flex-basis:720px}
 .camp a:hover{opacity:.85}
 .camp img{display:block;width:100%;height:auto}
-.camp .entry-btn{display:block;max-width:var(--cw);margin:0 auto 16px}
+.camp .entry-btn{display:block;max-width:var(--cw);margin:0 auto 8px}
+.camp .entry-note{max-width:var(--cw);margin:0 auto 18px;font-size:12px;line-height:1.7;color:#cfc6b4;text-align:center}
 .noshi{background:linear-gradient(135deg,#9c0f17,#b3121b 50%,#8a0b12);padding:84px 24px}
 .noshi-inner{max-width:var(--cw);margin:auto}
 .noshi .shead .eyebrow{color:var(--gold-l)}
@@ -591,7 +593,8 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e48
   .camp{padding:16px}
   .camp-inner{flex-direction:column;gap:10px}
   .camp a,.camp a:only-child{flex:none;width:100%}
-  .camp .entry-btn{margin:0 0 12px}
+  .camp .entry-btn{margin:0 0 6px}
+  .camp .entry-note{margin-bottom:14px;font-size:11px;text-align:left}
   .noshi{padding:52px 16px}
   .noshi-badges span{font-size:13px;padding:3px 12px}
   .noshi-block{grid-template-columns:auto 1fr;padding:22px 16px 20px 20px;gap:4px 16px}
@@ -783,6 +786,7 @@ h2 .po{margin-left:-.5em}
 <!-- ===== 2. のし（上部に配置） ===== -->
 <section class="camp" id="camp" aria-label="楽天のキャンペーン">
   <a class="entry-btn" href="https://event.rakuten.co.jp/incentive/ichiba/henbai/monthly/202612017x" target="_blank" rel="noopener" data-end="2027-01-01T09:59:59+09:00"><picture><source media="(max-width:760px)" srcset="img/sp-entry5_botan.png" width="1600" height="311"><img src="img/entry5_botan.png" width="2000" height="278" alt="店内全品ポイント7倍 エントリーする 12月1日（火）10:00〜1月1日（金）09:59"></picture></a>
+  <p class="entry-note" data-end="2027-01-01T09:59:59+09:00">※キャンペーンの特典ポイントは、購入画面の獲得予定ポイントには表示されません。また、通常のポイントとは進呈時期が異なりますのでご注意ください。</p>
   <div class="camp-inner">
     <a href="https://event.rakuten.co.jp/oseibo/coupon/" target="_blank" rel="noopener" data-end="2026-12-01T09:59:59+09:00"><img src="img/1101_m20_1080210.jpg" width="1080" height="210" alt="お歳暮・冬ギフト 対象ショップ限定 最大200円OFFクーポン 2026年11月1日10:00〜12月1日09:59"></a>
     <a href="https://event.rakuten.co.jp/oseibo/coupon/12/" target="_blank" rel="noopener" data-end="2026-12-15T09:59:59+09:00"><img src="img/oseibo_coupon12_1080x210.jpg" width="1080" height="210" alt="お歳暮・冬ギフト 対象ショップ限定 350円OFFクーポン 2026年12月1日10:00〜12月15日09:59"></a>
@@ -793,7 +797,7 @@ h2 .po{margin-left:-.5em}
 </section>
 <script>
 document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new Date(a.dataset.end).getTime())a.remove()});
-(()=>{const box=document.getElementById('camp');box.querySelectorAll('a[data-end]').forEach(a=>{if(Date.now()>new Date(a.dataset.end).getTime())a.remove()});const row=box.querySelector('.camp-inner');if(row&&!row.querySelector('a'))row.remove();if(!box.querySelector('a'))box.remove()})();
+(()=>{const box=document.getElementById('camp');box.querySelectorAll('[data-end]').forEach(a=>{if(Date.now()>new Date(a.dataset.end).getTime())a.remove()});const row=box.querySelector('.camp-inner');if(row&&!row.querySelector('a'))row.remove();if(!box.querySelector('a'))box.remove()})();
 </script>
 
 <!-- ===== 楽天スーパーSALE（2026/12/4 20:00〜12/11 1:59。終了後は自動で非表示） ===== -->
@@ -801,8 +805,8 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
   <div class="ss-inner">
     <div class="ss-head"><p class="ss-en">RAKUTEN SUPER SALE</p><h2><span class="l1">楽天スーパーSALE期間中は</span><span class="l2">ポイントアップ</span></h2><p class="ss-date"><b>12.4</b>（金）20:00 〜 <b>12.11</b>（金）1:59</p><span class="ss-state"></span></div>
     <div class="ss-picks" id="ss-picks"></div>
-    <div class="ss-more"><a href="#original"><span>オリジナルギフト</span><b>ポイント5倍</b><i class="go">見る</i></a><a href="#ham"><span>ハムギフト</span><b>ポイント3倍</b><small>丸大食品は<b>ポイント5倍</b></small><i class="go">見る</i></a></div>
-    <p class="ss-note">※ポイント倍率はスーパーSALE期間中のものです。詳しくは各商品ページでご確認ください。</p>
+    <div class="ss-more"><a href="#original"><span>オリジナルギフト</span><b>エントリーでポイント11倍</b><i class="go">見る</i></a><a href="#ham"><span>ハムギフト</span><b>エントリーでポイント9倍</b><small>丸大食品は<b>11倍</b></small><i class="go">見る</i></a></div>
+    <p class="ss-note">※ポイント倍率はスーパーSALE期間中のもので、店内全品ポイント7倍（要エントリー）を含みます。詳しくは各商品ページでご確認ください。</p>
   </div>
 </section>
 
@@ -933,7 +937,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
       <div>
         <span class="lead">DREAM CRAFT ｜ 15種の飲み比べ</span>
         <h3>究極15種 ビールセット</h3>
-        <div class="tags"><span class="tag ss" data-sspt="5" hidden></span><span class="tag">Gセット</span><span class="tag when" data-when="2026年11月6日発売">予約・2026年11月6日発売</span><span class="tag">本州送料無料</span></div>
+        <div class="tags"><span class="tag ss" data-sspt="11" hidden></span><span class="tag">Gセット</span><span class="tag when" data-when="2026年11月6日発売">予約・2026年11月6日発売</span><span class="tag">本州送料無料</span></div>
         <ul><li>350ml × 15缶</li><li>マスターズドリーム 水泉動・干支デザイン缶・オリオンビールなど15種</li></ul>
         <p class="note">4大メーカーのプレミアムビールに、限定醸造の水泉動や干支デザイン缶、オリオンビールまで。ドリームクラフトが選んだ15種を一箱に詰めました。</p>
         <div class="bb-say"><img src="img/bigboss-boss.png" width="240" height="240" alt="" loading="lazy"><p>お店で組んだ自慢のセットです。ビール好きの方に贈れば、きっと話が弾みますよ。</p></div>
@@ -948,7 +952,7 @@ document.querySelectorAll('.hero-entry[data-end]').forEach(a=>{if(Date.now()>new
       <div>
         <span class="lead">DREAM CRAFT ｜ ノンアルコール</span>
         <h3>ノンアルコールビール 12種セット</h3>
-        <div class="tags"><span class="tag ss" data-sspt="10" hidden></span><span class="tag">Fセット</span><span class="tag nonalc">ノンアルコール</span><span class="tag now">発売中</span><span class="tag">送料無料</span></div>
+        <div class="tags"><span class="tag ss" data-sspt="16" hidden></span><span class="tag">Fセット</span><span class="tag nonalc">ノンアルコール</span><span class="tag now">発売中</span><span class="tag">送料無料</span></div>
         <ul><li>350ml × 12缶</li><li>オールフリー・ドライゼロ・カラダフリー・パーフェクトフリー・バドワイザー ZEROなど12種</li></ul>
         <p class="note">サントリー・アサヒ・キリン・サッポロに、バドワイザー ZEROも入ったノンアルコールビール12種。お酒を飲まない方や、車を運転される方への贈り物にも安心です。</p>
         <div class="bb-say"><img src="img/bigboss-boss.png" width="240" height="240" alt="" loading="lazy"><p>飲めない方にも「ビールの気分」を贈れるセット。ノンアルでも飲み比べが楽しめます。</p></div>
@@ -1179,10 +1183,10 @@ const yen=n=>n.toLocaleString('ja-JP');
 const SS_START=Date.parse('2026-12-04T20:00:00+09:00'),SS_END=Date.parse('2026-12-11T01:59:59+09:00'),NOW=Date.now();
 const SS_LIVE=NOW<=SS_END,SS_ON=NOW>=SS_START&&SS_LIVE;
 if(SS_LIVE)products.forEach(p=>{if(p.ssp)p.price=p.ssp});
-const ssPtOrig=o=>/^[FS]セット$/.test(o.id)?10:5, ssPtHam=h=>h.maker==='丸大食品'?5:3;
+const ssPtOrig=o=>/^[FS]セット$/.test(o.id)?16:11, ssPtHam=h=>h.maker==='丸大食品'?11:9; // 店内7倍エントリー込み
 /* バッジ：開始前は「12/4 20時〜」、期間中は「スーパーSALE中」 */
 const SS_LBL=SS_ON?'スーパーSALE中':'12/4 20時〜';
-const ssTag=n=>SS_LIVE?`<span class="tag ss">${SS_LBL} P${n}倍</span>`:'';
+const ssTag=n=>SS_LIVE?`<span class="tag ss">${SS_LBL} エントリーでP${n}倍</span>`:'';
 const link=p=>ITEM+p.url+'/';
 /* 発売日（日本時間）の0時を過ぎたら「予約・〇月〇日発売」→「発売中」に自動で切り替え */
 const released=w=>{const m=/(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(w||'');return !!m&&Date.now()>=Date.UTC(+m[1],m[2]-1,+m[3])-9*3600e3};
@@ -1231,8 +1235,8 @@ document.querySelector('#orig-grid').innerHTML=originals.map(o=>`<article class=
   fitH();addEventListener('resize',fitH);if(document.fonts)document.fonts.ready.then(fitH);
   sec.querySelector('.ss-state').textContent=SS_ON?'ただいま開催中':'12月4日（金）20:00スタート';
   /* 目玉：F・Sセット（ポイント10倍） */
-  document.getElementById('ss-picks').innerHTML=['Fセット','Sセット'].map(id=>originals.find(o=>o.id===id)).map(o=>`<article class="ss-pick"><a class="ph" href="${ITEM+o.url}/" target="_blank" rel="noopener"><img src="img/${o.img}" width="600" height="600" alt="${o.name} ${o.id}" loading="lazy"><span class="ptb">ポイント<em>${ssPtOrig(o)}</em>倍</span></a><div class="bd"><span class="lbl">スーパーSALE 目玉</span><h3>${o.name}</h3><p class="spec">${o.id} ｜ ${o.spec}</p><p class="inside">${o.inside}</p><p class="price">${yen(o.price)}<small>円（税込）</small></p><p class="ship">${o.ship||'本州送料無料'}</p><div class="btn-row"><a class="btn red buy" href="${ITEM+o.url}/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="${FAV(o.rid)}" target="_blank" rel="noopener" aria-label="${o.name}をお気に入りに登録" title="お気に入りに登録"></a></div></div></article>`).join('');
-  document.querySelectorAll('[data-sspt]').forEach(e=>{e.textContent=SS_LBL+' P'+e.dataset.sspt+'倍';e.hidden=false});
+  document.getElementById('ss-picks').innerHTML=['Fセット','Sセット'].map(id=>originals.find(o=>o.id===id)).map(o=>`<article class="ss-pick"><a class="ph" href="${ITEM+o.url}/" target="_blank" rel="noopener"><img src="img/${o.img}" width="600" height="600" alt="${o.name} ${o.id}" loading="lazy"><span class="ptb"><small>エントリーで</small>ポイント<em>${ssPtOrig(o)}</em>倍</span></a><div class="bd"><span class="lbl">スーパーSALE 目玉</span><h3>${o.name}</h3><p class="spec">${o.id} ｜ ${o.spec}</p><p class="inside">${o.inside}</p><p class="price">${yen(o.price)}<small>円（税込）</small></p><p class="ship">${o.ship||'本州送料無料'}</p><div class="btn-row"><a class="btn red buy" href="${ITEM+o.url}/" target="_blank" rel="noopener">商品ページへ</a><a class="btn fav" href="${FAV(o.rid)}" target="_blank" rel="noopener" aria-label="${o.name}をお気に入りに登録" title="お気に入りに登録"></a></div></div></article>`).join('');
+  document.querySelectorAll('[data-sspt]').forEach(e=>{e.textContent=SS_LBL+' エントリーでP'+e.dataset.sspt+'倍';e.hidden=false});
   document.querySelectorAll('[data-ssp]').forEach(e=>{e.firstChild.textContent=yen(+e.dataset.ssp)});
   const nl=document.getElementById('nav-links');nl.insertAdjacentHTML('afterbegin','<a href="#ss">スーパーSALE</a>');nl.parentNode.classList.add('has-ss');
 })();
